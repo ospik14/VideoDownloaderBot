@@ -2,10 +2,12 @@ import os
 from aiogram.filters import CommandStart
 from aiogram import types, F, Router
 from aiogram.fsm.context import FSMContext
-from bot.utils.api_requests import create_task, API_URL, ServerConnectionError, VideoError, TimeError
 from bot.states import DownloadState
+from bot.utils.api_requests import create_task, ServerConnectionError, VideoError, TimeError
 from bot.keyboards.inline import get_quality_keyboard
 
+
+NGROK_URL = os.getenv('NGROK_URL')
 
 router = Router()
 
@@ -63,7 +65,7 @@ async def process_quality_choice(callback: types.CallbackQuery, state: FSMContex
             await callback.message.answer_video(video_file, caption = 'Ваше відео! 🎬')
         else:
             filename = os.path.basename(video_path)
-            download_link = f'https://desinential-epidermal-eveline.ngrok-free.dev/downloads/{filename}'
+            download_link = f'{NGROK_URL}/downloads/{filename}'
             await callback.message.answer(
                 f"📂 <b>Файл завеликий для Telegram ({file_size // 1024 // 1024} МБ).</b>\n\n"
                 f"🔗 Ви можете завантажити його за \n<a href=\"{download_link}\">посиланням</a>",
